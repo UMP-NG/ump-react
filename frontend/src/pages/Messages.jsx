@@ -940,7 +940,7 @@ function MsgThread({ convo, onBack }) {
   const hasText = text.trim().length > 0;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+    <div style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0, height: "100%", overflow: "hidden" }}>
 
       {/* ── Thread header ── */}
       <div className={`msg-thread-header${otherIsAdmin ? "" : " light"}`}

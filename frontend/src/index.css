@@ -916,10 +916,10 @@ body {
 /* ── Messages layout ── */
 .msg-layout {
   display: flex; flex-direction: column;
-  height: 100vh; overflow: hidden;
+  height: 100vh; height: 100dvh; overflow: hidden;
   padding-top: calc(var(--nav-h-mob) + var(--searchbar-h));
 }
-.msg-body { display: flex; flex: 1; overflow: hidden; }
+.msg-body { display: flex; flex: 1; min-height: 0; overflow: hidden; }
 
 /* Mobile: sidebar (list) fills screen; panel hidden */
 .msg-sidebar {
@@ -998,11 +998,16 @@ body {
   flex-shrink: 0;
 }
 .msg-input-pill {
-  flex: 1; display: flex; align-items: flex-end;
+  flex: 1; min-width: 0; display: flex; align-items: center;
+  align-self: flex-end;
   background: var(--surface);
   border-radius: 22px; padding: 0 14px;
   border: 1.5px solid var(--line);
   min-height: 44px;
+  /* iOS Safari could stretch the pill to fill the whole thread view; the
+     textarea caps at 120px, so the pill never needs to be taller than that. */
+  max-height: 144px;
+  overflow: hidden;
   transition: border-color .15s;
 }
 .msg-input-pill:focus-within { border-color: var(--accent); }
@@ -1014,8 +1019,13 @@ body {
   font-family: var(--font-sans); color: var(--ink-1);
   padding: 10px 0;
   resize: none;
+  min-width: 0;
+  height: auto;
   max-height: 120px;
   overflow-y: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
 }
 .msg-send-btn {
   width: 44px; height: 44px; border-radius: 50%;

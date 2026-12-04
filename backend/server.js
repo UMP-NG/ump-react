@@ -14,6 +14,7 @@ import { checkExpiredPromotions } from "./controllers/promotionController.js";
 import { notify } from "./utils/notify.js";
 import { getOrCreateOfficialSeller } from "./controllers/umpStoreController.js";
 import { backfillPasswordManuallySet } from "./utils/backfillPasswordState.js";
+import { backfillIdentityVerified } from "./utils/backfillIdentityVerified.js";
 import { resumePendingBroadcastEmails } from "./controllers/adminBroadcastController.js";
 
 dotenv.config();
@@ -326,6 +327,9 @@ if (ENABLE_CLUSTER && cluster.isPrimary) {
 
         backfillPasswordManuallySet()
           .catch((err) => console.error("❌ passwordManuallySet backfill failed:", err.message));
+
+        backfillIdentityVerified()
+          .catch((err) => console.error("❌ identityVerified backfill failed:", err.message));
 
         resumePendingBroadcastEmails()
           .catch((err) => console.error("❌ Failed to resume pending broadcast emails:", err.message));
